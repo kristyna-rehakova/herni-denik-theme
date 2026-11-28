@@ -1,4 +1,7 @@
-<?php if (!defined('ABSPATH')) exit; ?>
+<?php if (!defined('ABSPATH')) exit;
+// Na stránce Cesta má web vlastní hlavičku a vzhled (cestovní deník), bez herní navigace.
+$hd_trip_mode = function_exists('hd_trip_is_page') && hd_trip_is_page();
+?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -8,17 +11,19 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<header class="site-header">
+<header class="site-header <?php echo $hd_trip_mode ? 'trip-header' : ''; ?>">
   <div class="wrap">
-    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">🎲 <?php bloginfo('name'); ?></a>
+    <?php if ($hd_trip_mode): ?>
+      <a class="brand" href="<?php echo esc_url(hd_trip_url()); ?>">🧭 Cestovní deník</a>
+    <?php else: ?>
+      <a class="brand" href="<?php echo esc_url(home_url('/')); ?>">🎲 <?php bloginfo('name'); ?></a>
+    <?php endif; ?>
     <div class="spacer"></div>
+    <?php if (function_exists('hd_trip_switcher')) hd_trip_switcher($hd_trip_mode); ?>
     <span class="userbox">
       <?php if (is_user_logged_in()): $u = wp_get_current_user(); ?>
         <?php echo esc_html($u->display_name); ?>
-        <?php if (function_exists('hd_trip_can_view') && (hd_trip_can_view() || hd_trip_can_claim())): ?>
-          · <a href="<?php echo esc_url(hd_trip_url()); ?>">✈️ Cesta</a>
-        <?php endif; ?>
-        <?php if (function_exists('hd_todo_url')):
+        <?php if (!$hd_trip_mode && function_exists('hd_todo_url')):
           $todo_open = function_exists('hd_todo_open_count') ? hd_todo_open_count() : 0;
           $todo_ind = $todo_open > 0
             ? '<span class="todo-ind bad" title="' . (int) $todo_open . ' nevyřešených úkolů">❗</span>'
@@ -32,6 +37,7 @@
       <?php endif; ?>
     </span>
   </div>
+  <?php if (!$hd_trip_mode): ?>
   <nav class="nav-wrap">
     <?php
     if (has_nav_menu('primary')) {
@@ -45,5 +51,6 @@
       </ul>
     <?php } ?>
   </nav>
+  <?php endif; ?>
 </header>
 <main>

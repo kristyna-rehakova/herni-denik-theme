@@ -5,7 +5,7 @@ GitHub Theme URI: https://github.com/kristyna-rehakova/herni-denik-theme
 Update URI: https://github.com/kristyna-rehakova/herni-denik-theme
 Description: Skupinový deník deskových her — sbírka (Herna), odehrané hry (Deník), hráči. Vlastní typy obsahu + přihlášení a role přes WordPress. Nasazení přes GitHub Updater / WP Pusher.
 Author: Herní deník
-Version: 0.31.0
+Version: 0.32.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -575,4 +575,58 @@ html:not(.trip-js) .trip-pane{padding-top:6px}
   .trip-nights-count{padding-left:32px}
   .trip-tools{opacity:1}
   .trip-tabs a{padding:7px 11px;font-size:.86rem}
+}
+
+/* ---------- přepínač Deník / Cesta v hlavičce ---------- */
+.mode-switch{display:inline-flex;background:rgba(255,255,255,.4);border:1px solid rgba(120,90,0,.18);border-radius:999px;padding:3px;gap:2px}
+.mode-switch a{padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9rem;color:#5a4712;white-space:nowrap}
+.mode-switch a:hover{background:rgba(255,255,255,.5)}
+.mode-switch a.is-on{background:#fff;color:#7a5c10;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* ---------- Cesta: cestovatelský vzhled (moře, písek, západ slunce) ---------- */
+body.is-trip{
+  --bg:#eaf3f4; --bg2:#dcecee; --panel:#fff; --ink:#22404b; --muted:#68848e; --line:#cfe2e6;
+  --wood-dark:#17475a; --accent:#f6b26b; --accent-2:#1f8a80; --gold:#f6d9a8;
+  --shadow:0 6px 18px rgba(23,71,90,.10);
+  background-image:radial-gradient(circle at 12% 0,#fdf3df 0,transparent 38%),radial-gradient(circle at 92% 90%,#d3eae6 0,transparent 42%);
+}
+.site-header.trip-header{
+  color:#fff;padding:18px 0;box-shadow:0 3px 14px rgba(23,71,90,.28);
+  background-color:#17475a;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='90' viewBox='0 0 520 90'%3E%3Cpath d='M-10 70 C 120 -10 250 110 390 30 S 520 40 540 20' fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='2' stroke-dasharray='2 9' stroke-linecap='round'/%3E%3Ccircle cx='390' cy='30' r='4' fill='%23f6b26b' fill-opacity='.9'/%3E%3C/svg%3E"),
+    linear-gradient(120deg,#17475a 0%,#1f6f7a 55%,#2a9086 100%);
+  background-repeat:repeat-x,no-repeat;background-position:left center,center;background-size:520px 90px,cover;
+}
+.site-header.trip-header a.brand{color:#fff;font-size:1.7rem}
+.site-header.trip-header .userbox,.site-header.trip-header .userbox a{color:rgba(255,255,255,.9)}
+.trip-header .mode-switch{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.trip-header .mode-switch a{color:#fff}
+.trip-header .mode-switch a:hover{background:rgba(255,255,255,.16)}
+.trip-header .mode-switch a.is-on{background:#fff;color:#17475a}
+
+.trip-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px;padding:22px 24px;border-radius:var(--radius);
+  background:linear-gradient(120deg,#fff 0%,#fff 55%,#fdf1dc 100%);border:1px solid var(--line);box-shadow:var(--shadow)}
+.trip-kicker{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);margin-bottom:4px}
+.trip-head h1{font-size:2rem;line-height:1.15;margin:0 0 4px}
+.trip-head .trip-sub{margin:0;font-size:.95rem}
+.trip-countdown{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:104px;padding:10px 16px;border-radius:14px;background:var(--wood-dark);color:#fff;text-align:center}
+.trip-countdown strong{font-family:'Baloo 2',"Segoe UI",system-ui,sans-serif;font-size:2rem;line-height:1}
+.trip-countdown span{font-size:.78rem;opacity:.85;margin-top:2px}
+
+body.is-trip .trip-day{border-left:4px solid var(--accent-2)}
+body.is-trip .trip-day.is-empty{border-left:4px dashed var(--line)}
+body.is-trip .trip-day.is-today{border-left-color:var(--accent)}
+body.is-trip .trip-tabs a.is-active{background:var(--wood-dark)}
+body.is-trip .trip-add-link{color:var(--accent-2)}
+body.is-trip .hd-fld input:focus,body.is-trip .hd-fld select:focus,body.is-trip .hd-fld textarea:focus{outline:2px solid var(--accent-2);outline-offset:1px}
+
+@media (max-width:640px){
+  .site-header.trip-header{padding:12px 0}
+  .site-header.trip-header a.brand{font-size:1.35rem}
+  .trip-head{padding:16px}
+  .trip-head h1{font-size:1.55rem}
+  .trip-countdown{flex-direction:row;gap:8px;min-width:0;padding:8px 14px;align-items:baseline}
+  .trip-countdown strong{font-size:1.4rem}
+  .mode-switch a{padding:5px 11px;font-size:.84rem}
 }

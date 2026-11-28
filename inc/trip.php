@@ -77,6 +77,34 @@ add_action('template_redirect', function () {
     status_header(404);
 }, 20);
 
+/** Jsme na stránce Cesta a přihlášený ji smí vidět? (přepíná hlavičku a vzhled) */
+function hd_trip_is_page() {
+    $pid = (int) get_option('hd_trip_page_id');
+    return $pid && is_page($pid) && (hd_trip_can_view() || hd_trip_can_claim());
+}
+
+add_filter('body_class', function ($classes) {
+    if (hd_trip_is_page()) $classes[] = 'is-trip';
+    return $classes;
+});
+
+/** Titulek záložky prohlížeče: jen název cesty, bez jména herního deníku. */
+add_filter('document_title_parts', function ($parts) {
+    if (!hd_trip_is_page()) return $parts;
+    return ['title' => hd_trip_can_view() ? hd_trip_name() : 'Cesta', 'site' => 'Cestovní deník'];
+});
+
+/** Přepínač Deník / Cesta v hlavičce – vidí ho jen ten, kdo smí do itineráře. */
+function hd_trip_switcher($trip_mode) {
+    if (!hd_trip_can_view() && !hd_trip_can_claim()) return;
+    ?>
+    <span class="mode-switch" role="group" aria-label="Přepnout mezi deníkem a cestou">
+      <a href="<?php echo esc_url(home_url('/')); ?>" class="<?php echo $trip_mode ? '' : 'is-on'; ?>" <?php echo $trip_mode ? '' : 'aria-current="page"'; ?>>🎲 Deník</a>
+      <a href="<?php echo esc_url(hd_trip_url()); ?>" class="<?php echo $trip_mode ? 'is-on' : ''; ?>" <?php echo $trip_mode ? 'aria-current="page"' : ''; ?>>✈️ Cesta</a>
+    </span>
+    <?php
+}
+
 /** Stránku „Cesta" nenabízej ve vyhledávání. */
 add_action('pre_get_posts', function ($q) {
     if (is_admin() || !$q->is_main_query() || !$q->is_search()) return;

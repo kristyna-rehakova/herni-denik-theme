@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('HD_VERSION', '0.31.0');
+define('HD_VERSION', '0.32.0');
 
 function hd_setup() {
     add_theme_support('title-tag');
@@ -24,8 +24,10 @@ add_action('wp_enqueue_scripts', 'hd_assets');
  * Favicon = kostička 🎲 (místo výchozího „W" WordPressu) – web, přihlášení i admin.
  */
 function hd_favicon_tag() {
+    // na stránce Cesta kompas místo kostičky
+    $emoji = (function_exists('hd_trip_is_page') && !is_admin() && did_action('wp') && hd_trip_is_page()) ? '🧭' : '🎲';
     $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
-         . '<text x="50%" y="52%" dominant-baseline="central" text-anchor="middle" font-size="56">🎲</text></svg>';
+         . '<text x="50%" y="52%" dominant-baseline="central" text-anchor="middle" font-size="56">' . $emoji . '</text></svg>';
     echo '<link rel="icon" href="data:image/svg+xml,' . rawurlencode($svg) . '">' . "\n";
 }
 add_action('wp_head', 'hd_favicon_tag');

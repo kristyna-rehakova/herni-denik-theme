@@ -84,9 +84,16 @@ $on_map = count(array_filter($items, function ($i) { return $i['lat'] !== '' && 
 
 $to_start = hd_trip_days_between($today, hd_trip_start());
 $to_end   = hd_trip_days_between($today, hd_trip_end());
-if ($to_start > 0)      $count = 'za ' . $to_start . ' ' . ($to_start === 1 ? 'den' : ($to_start < 5 ? 'dny' : 'dní'));
-elseif ($to_end >= 0)   $count = 'den ' . (1 - $to_start) . ' z ' . (hd_trip_days_between(hd_trip_start(), hd_trip_end()) + 1);
-else                    $count = 'už proběhla';
+if ($to_start > 0) {
+    $count_big   = (string) $to_start;
+    $count_small = ($to_start === 1 ? 'den' : ($to_start < 5 ? 'dny' : 'dní')) . ' do odjezdu';
+} elseif ($to_end >= 0) {
+    $count_big   = (string) (1 - $to_start);
+    $count_small = 'den z ' . (hd_trip_days_between(hd_trip_start(), hd_trip_end()) + 1);
+} else {
+    $count_big   = '✓';
+    $count_small = 'cesta proběhla';
+}
 
 /** Jedna položka (v programu, tipech i rezervacích). */
 function hd_trip_render_item($it, $base, $role = 'main', $show_date = false) {
@@ -143,8 +150,15 @@ function hd_trip_render_item($it, $base, $role = 'main', $show_date = false) {
 ?>
 
 <div class="trip-head">
-  <h1>✈️ <?php echo esc_html(hd_trip_name()); ?></h1>
-  <div class="trip-sub"><?php echo esc_html(hd_trip_fmt_date(hd_trip_start(), true) . ' – ' . hd_trip_fmt_date(hd_trip_end(), true) . ' · ' . $count); ?> · 🔒 soukromé</div>
+  <div class="trip-head-main">
+    <div class="trip-kicker">✈️ Itinerář · 🔒 soukromé</div>
+    <h1><?php echo esc_html(hd_trip_name()); ?></h1>
+    <div class="trip-sub"><?php echo esc_html(hd_trip_fmt_date(hd_trip_start(), true) . ' – ' . hd_trip_fmt_date(hd_trip_end(), true)); ?></div>
+  </div>
+  <div class="trip-countdown">
+    <strong><?php echo esc_html($count_big); ?></strong>
+    <span><?php echo esc_html($count_small); ?></span>
+  </div>
 </div>
 
 <nav class="trip-tabs" id="trip-tabs">

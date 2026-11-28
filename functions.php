@@ -4,7 +4,7 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('HD_VERSION', '0.30.0');
+define('HD_VERSION', '0.31.0');
 
 function hd_setup() {
     add_theme_support('title-tag');
@@ -38,6 +38,7 @@ require get_template_directory() . '/inc/roles.php';
 require get_template_directory() . '/inc/profile.php';
 require get_template_directory() . '/inc/account.php';
 require get_template_directory() . '/inc/todo.php';
+require get_template_directory() . '/inc/trip.php';
 require get_template_directory() . '/inc/diag.php';
 require get_template_directory() . '/inc/login.php';
 require get_template_directory() . '/inc/backend-lock.php';

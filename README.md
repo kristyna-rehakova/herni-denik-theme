@@ -76,3 +76,12 @@ index.php              obecný fallback
 - **Fáze 2:** přidávání a úprava her/partií přímo z webu (front-end formuláře) bez wp-adminu.
 - **Fáze 3:** import údajů vložením obsahu stránky (Zatrolené / Mindok), jako v původní HTML appce.
 - **Fáze 4:** rozšíření, nahraná pravidla (PDF/obrázky), fotky z partií, statistiky, osobní profily.
+
+## Cesta — soukromý itinerář (od v0.31.0)
+Skrytá sekce pro plánování cesty: program po dnech, tipy na výlety, ubytování a rezervace, mapa.
+
+- **Kdo ji vidí:** jen účet, který itinerář založil, a lidé, které si zaškrtne v záložce *Nastavení*. Ostatním se odkaz „✈️ Cesta" v hlavičce neukáže a adresa `/cesta/` jim vrátí „stránka nenalezena".
+- **Založení:** dokud itinerář nemá majitele, vidí odkaz správci deníku. Kdo první klikne na *Založit jako můj itinerář*, stane se majitelem. Název, data cesty a položky se zadávají až na webu (jednotlivě nebo přes *Hromadné vložení* v nastavení), takže údaje o cestě nejsou v kódu ani na GitHubu.
+- **Mapa:** položka se na ní objeví, když má vyplněné pole *Na mapu* (souřadnice, dlouhý odkaz z Google Map, nebo tlačítko *Najít*, které se zeptá OpenStreetMap). Mapové podklady a knihovna Leaflet se načítají z internetu.
+- **Kde je kód:** `inc/trip.php` (přístup, ukládání), `page-cesta.php` (stránka), `assets/trip.js` (záložky, mapa).
+- **Pozor:** data leží v databázi WordPressu, takže kdo má přístup do wp-adminu nebo k databázi (vlastník webu), se k nim technicky dostane.

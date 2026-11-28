@@ -15,6 +15,9 @@
     <span class="userbox">
       <?php if (is_user_logged_in()): $u = wp_get_current_user(); ?>
         <?php echo esc_html($u->display_name); ?>
+        <?php if (function_exists('hd_trip_can_view') && (hd_trip_can_view() || hd_trip_can_claim())): ?>
+          · <a href="<?php echo esc_url(hd_trip_url()); ?>">✈️ Cesta</a>
+        <?php endif; ?>
         <?php if (function_exists('hd_todo_url')):
           $todo_open = function_exists('hd_todo_open_count') ? hd_todo_open_count() : 0;
           $todo_ind = $todo_open > 0
